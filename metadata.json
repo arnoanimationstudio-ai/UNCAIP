@@ -1,0 +1,6 @@
+{
+  "name": "EulerLab — Math Research AI",
+  "description": "Bilingual academic AI research assistant for Mathematics and Applications students with LaTeX rendering, 2D/3D mathematical geometry, and Cloudflare full-stack architecture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

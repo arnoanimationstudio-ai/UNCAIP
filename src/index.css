@@ -1,0 +1,202 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+@import "highlight.js/styles/github-dark.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #fafafb;
+  --bg-surface: #ffffff;
+  --bg-sidebar: #f3f4f6;
+  --bg-elevated: #f8fafc;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --border-subtle: #e5e7eb;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(29, 78, 216, 0.08);
+  --code-bg: #0f172a;
+}
+
+.dark {
+  --bg-canvas: #131314;
+  --bg-surface: #1e1f20;
+  --bg-sidebar: #191a1c;
+  --bg-elevated: #252629;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-subtle: #2d2f33;
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-fg: #0f172a;
+  --accent-soft: rgba(96, 165, 250, 0.14);
+  --code-bg: #0b0c0e;
+}
+
+.christmas {
+  --bg-canvas: #0f1f1a;
+  --bg-surface: #162b24;
+  --bg-sidebar: #12241e;
+  --bg-elevated: #1d352c;
+  --text-primary: #f8fafc;
+  --text-secondary: #d1fae5;
+  --text-muted: #9ca3af;
+  --border-subtle: #26473b;
+  --accent: #dc2626;
+  --accent-hover: #b91c1c;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(220, 38, 38, 0.18);
+  --code-bg: #091511;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+body {
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[dir="rtl"] body,
+[dir="rtl"] {
+  font-family: "Vazirmatn", "DM Sans", system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif;
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] .font-display {
+  font-family: "Vazirmatn", "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.font-mono,
+code,
+pre,
+.tabular-nums {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Markdown + KaTeX academic typography */
+.euler-prose {
+  font-size: 0.9625rem;
+  line-height: 1.72;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.euler-prose p {
+  margin: 0.65rem 0;
+}
+
+.euler-prose p:first-child {
+  margin-top: 0;
+}
+
+.euler-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.euler-prose h1,
+.euler-prose h2,
+.euler-prose h3,
+.euler-prose h4 {
+  font-weight: 600;
+  margin: 1.15rem 0 0.5rem;
+  color: var(--text-primary);
+}
+
+.euler-prose ul,
+.euler-prose ol {
+  margin: 0.6rem 0;
+  padding-inline-start: 1.4rem;
+}
+
+.euler-prose li {
+  margin: 0.25rem 0;
+}
+
+.euler-prose code:not(.hljs) {
+  background: var(--accent-soft);
+  color: var(--text-primary);
+  padding: 0.12rem 0.38rem;
+  border-radius: 0.35rem;
+  font-size: 0.85em;
+}
+
+.euler-math-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.65rem 0.4rem;
+  margin: 0.5rem 0;
+  text-align: center;
+}
+
+.euler-math-inline .katex {
+  font-size: 1.04em;
+}
+
+.euler-code-block {
+  margin: 0.85rem 0;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: var(--code-bg);
+  direction: ltr;
+  text-align: left;
+}
+
+.euler-code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: #94a3b8;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.euler-code-block pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  font-size: 0.83rem;
+  line-height: 1.55;
+}
+
+@keyframes euler-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-euler-orbit {
+  animation: euler-spin-slow 14s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-euler-orbit {
+    animation: none;
+  }
+}

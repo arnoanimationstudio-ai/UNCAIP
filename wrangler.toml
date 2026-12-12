@@ -1,0 +1,27 @@
+name = "university-ai-mathmatics"
+main = "src/worker.ts"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+keep_vars = true
+
+[[kv_namespaces]]
+binding = "KV_STORE"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+[vars]
+UNIVERSITY_NAME_EN = "Department of Mathematics & Applications"
+UNIVERSITY_NAME_FA = "دانشکده ریاضی و کاربردها"
+UNIVERSITY_CODE = "MATH-APP"
+MONTHLY_MESSAGE_LIMIT = "300"
+MONTHLY_TOKEN_LIMIT = "250000"
+ALLOWED_ORIGIN = "https://university-ai-mathmatics.workers.dev"
+EMAIL_FROM = "onboarding@resend.dev"
+
+[dev]
+ip = "0.0.0.0"
+port = 3000
