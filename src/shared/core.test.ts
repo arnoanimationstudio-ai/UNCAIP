@@ -251,6 +251,18 @@ test('full KV auth + /api/auth/me + /api/chat flow persists user, prompt cache, 
   const sse = await chatRes.text();
   assert.match(sse, /"cached":true/);
   assert.match(sse, /"messagesSent":1/);
+
+  // Logout clears the session cookie
+  const logoutRes = await worker.fetch(
+    new Request('https://example.com/api/auth/logout', {
+      method: 'POST',
+      headers: { Cookie: cookiePair },
+    }),
+    { KV_STORE: kv, JWT_SECRET: jwtSecret },
+    { waitUntil() {} }
+  );
+  assert.equal(logoutRes.status, 200);
+  assert.match(logoutRes.headers.get('Set-Cookie') || '', /eulerlab_session=;.*Max-Age=0/);
 });
 
 test('JWT sign/verify and callLlmStream enforce max_tokens=1024 and max 6 messages', async () => {

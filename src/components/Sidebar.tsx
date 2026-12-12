@@ -291,7 +291,7 @@ export function Sidebar({
           className="px-3.5 py-3 border-t flex items-center justify-between gap-2 shrink-0"
           style={{ borderColor: 'var(--border-subtle)' }}
         >
-          <span className="text-xs truncate" style={{ color: 'var(--text-secondary)' }} dir="ltr">
+          <span className="text-xs truncate min-w-0" style={{ color: 'var(--text-secondary)' }} dir="ltr">
             {userEmail}
           </span>
           <button
@@ -299,10 +299,15 @@ export function Sidebar({
             onClick={onLogout}
             aria-label={dict.nav.signOut}
             title={dict.nav.signOut}
-            className="p-2 rounded-lg transition-colors hover:bg-black/5 dark:hover:bg-white/5 shrink-0"
-            style={{ color: 'var(--text-muted)' }}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium whitespace-nowrap transition-colors hover:bg-red-500/10 hover:text-red-600 hover:border-red-500/30 shrink-0"
+            style={{
+              backgroundColor: 'var(--bg-canvas)',
+              borderColor: 'var(--border-subtle)',
+              color: 'var(--text-primary)',
+            }}
           >
-            <LogOut className="w-4 h-4" />
+            <LogOut className="w-3.5 h-3.5 shrink-0" />
+            <span>{dict.nav.signOut}</span>
           </button>
         </div>
       </aside>

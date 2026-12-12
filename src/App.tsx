@@ -4,6 +4,7 @@ import {
   ChevronDown,
   Globe,
   Info,
+  LogOut,
   Menu,
   Moon,
   Send,
@@ -183,15 +184,23 @@ export default function App() {
   };
 
   const handleLogout = async () => {
-    await fetch('/api/auth/logout', {
-      method: 'POST',
-      headers: { 'X-Requested-With': 'XMLHttpRequest' },
-      credentials: 'include',
-    });
-    setUser(null);
-    setChats([]);
-    setMessages([]);
-    setActiveChatId(null);
+    try {
+      await fetch('/api/auth/logout', {
+        method: 'POST',
+        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        credentials: 'include',
+      });
+    } finally {
+      setUser(null);
+      setChats([]);
+      setMessages([]);
+      setQuota(null);
+      setTickets([]);
+      setActiveChatId(null);
+      setActivePanel('chat');
+      setChatError(null);
+      setIsSidebarMobileOpen(false);
+    }
   };
 
   const handleSelectChat = async (chatId: string) => {
@@ -589,6 +598,22 @@ export default function App() {
               }}
             >
               <Bell className="w-4 h-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => void handleLogout()}
+              aria-label={dict.nav.signOut}
+              title={dict.nav.signOut}
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border text-xs font-medium whitespace-nowrap transition-colors hover:bg-red-500/10 hover:text-red-600 hover:border-red-500/30 shrink-0"
+              style={{
+                backgroundColor: 'var(--bg-surface)',
+                borderColor: 'var(--border-subtle)',
+                color: 'var(--text-primary)',
+              }}
+            >
+              <LogOut className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden sm:inline">{dict.nav.signOut}</span>
             </button>
           </div>
         </header>
